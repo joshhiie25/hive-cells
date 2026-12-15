@@ -1,0 +1,129 @@
+{
+    "companies":  [
+                      {
+                          "id":  "nintendo",
+                          "name":  "Nintendo"
+                      },
+                      {
+                          "id":  "sega",
+                          "name":  "Sega"
+                      },
+                      {
+                          "id":  "sony",
+                          "name":  "Sony"
+                      },
+    { "id": "snk", "name": "SNK" },
+    { "id": "arcade", "name": "Arcade" }
+                  ],
+    "systems":  [
+    { "id": "neogeo", "name": "SNK Neo Geo", "company": "snk", "rom_extensions": [".zip"], "default_cell": "fbneo" },
+    { "id": "arcade", "name": "Arcade (FinalBurn Neo)", "company": "arcade", "rom_extensions": [".zip"], "default_cell": "fbneo" },
+                    {
+                        "id":  "mastersystem",
+                        "name":  "Sega Master System",
+                        "company":  "sega",
+                        "rom_extensions":  [
+                                               ".sms"
+                                           ],
+                        "default_cell":  "genesis_plus_gx"
+                    },
+                    {
+                        "id":  "gamegear",
+                        "name":  "Sega Game Gear",
+                        "company":  "sega",
+                        "rom_extensions":  [
+                                               ".gg"
+                                           ],
+                        "default_cell":  "genesis_plus_gx"
+                    },
+                    {
+                        "id":  "genesis",
+                        "name":  "Sega Mega Drive / Genesis",
+                        "company":  "sega",
+                        "rom_extensions":  [
+                                               ".md",
+                                               ".gen",
+                                               ".smd"
+                                           ],
+                        "default_cell":  "genesis_plus_gx"
+                    },
+                    {
+                        "id":  "snes",
+                        "name":  "Super Nintendo",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".sfc",
+                                               ".smc"
+                                           ],
+                        "default_cell":  "bsnes"
+                    },
+                    {
+                        "id":  "nds",
+                        "name":  "Nintendo DS",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".nds"
+                                           ],
+                        "default_cell":  "melonds"
+                    },
+                    {
+                        "id":  "n64",
+                        "name":  "Nintendo 64",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".z64",
+                                               ".n64",
+                                               ".v64"
+                                           ],
+                        "default_cell":  "mupen64plus"
+                    },
+                    {
+                        "id":  "nes",
+                        "name":  "Nintendo Entertainment System",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".nes"
+                                           ],
+                        "default_cell":  "nestopia"
+                    },
+                    {
+                        "id":  "gb",
+                        "name":  "Game Boy",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".gb"
+                                           ],
+                        "default_cell":  "mgba"
+                    },
+                    {
+                        "id":  "gbc",
+                        "name":  "Game Boy Color",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".gbc"
+                                           ],
+                        "default_cell":  "mgba"
+                    },
+                    {
+                        "id":  "gba",
+                        "name":  "Game Boy Advance",
+                        "company":  "nintendo",
+                        "rom_extensions":  [
+                                               ".gba"
+                                           ],
+                        "default_cell":  "mgba"
+                    },
+                    {
+                        "id":  "psx",
+                        "name":  "Sony PlayStation",
+                        "company":  "sony",
+                        "rom_extensions":  [
+                                               ".cue",
+                                               ".chd",
+                                               ".m3u",
+                                               ".pbp"
+                                           ],
+                        "default_cell":  "pcsx_rearmed"
+                    }
+                ]
+}

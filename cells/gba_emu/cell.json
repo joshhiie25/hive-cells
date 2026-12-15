@@ -1,0 +1,19 @@
+{
+  "id": "gba_emu",
+  "name": "GBA.emu",
+  "abi_version": 1,
+  "systems": ["gba"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "GBA.emu (EX Emulators)",
+    "repo": "https://github.com/Rakashazi/emu-ex-plus-alpha",
+    "tag": "2026.12.14",
+    "commit": "1c12fac5ce49badaadff2e2f210dcc30b89f4943",
+    "license": "GPL-3.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 256, "vulkan": "none" },
+  "system_files": [
+    { "name": "gba_bios.bin", "required": false, "description": "Optional 16 KB GBA BIOS, provided by the user. Without it the core's built-in replacement is used." }
+  ],
+  "artifact_file": "libhive_gba_emu.so"
+}

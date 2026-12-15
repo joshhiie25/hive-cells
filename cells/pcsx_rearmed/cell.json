@@ -1,0 +1,19 @@
+{
+  "id": "pcsx_rearmed",
+  "name": "PCSX-ReARMed",
+  "abi_version": 1,
+  "systems": ["psx"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "PCSX-ReARMed",
+    "repo": "https://github.com/notaz/pcsx_rearmed",
+    "tag": "26.0.0",
+    "commit": "56fef013c5f06ee231ebefafb5897abd047a54ee",
+    "license": "GPL-2.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 512, "vulkan": "none" },
+  "system_files": [
+    { "name": "scph5501.bin", "required": false, "description": "Optional PlayStation BIOS (any 512 KiB BIOS image in the system folder is found by content). Without one the cell uses the core's built-in replacement, which runs most games with some problems." }
+  ],
+  "artifact_file": "libhive_pcsx_rearmed.so"
+}

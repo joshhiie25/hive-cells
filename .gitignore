@@ -1,0 +1,10 @@
+build/
+out/
+*.so
+*.dll
+*.dylib
+# claves y secretos: nunca al repositorio
+*.pem
+*.key
+*.jks
+.env

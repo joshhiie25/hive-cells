@@ -1,0 +1,16 @@
+{
+  "id": "nestopia",
+  "name": "Nestopia",
+  "abi_version": 1,
+  "systems": ["nes"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "Nestopia",
+    "repo": "https://github.com/0ldsk00l/nestopia",
+    "tag": "2.0.0",
+    "license": "GPL-2.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 256, "vulkan": "none" },
+  "system_files": [],
+  "artifact_file": "libhive_nestopia.so"
+}

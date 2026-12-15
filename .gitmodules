@@ -1,0 +1,33 @@
+[submodule "cells/mgba/upstream"]
+	path = cells/mgba/upstream
+	url = https://github.com/mgba-emu/mgba.git
+[submodule "cells/gba_emu/upstream"]
+	path = cells/gba_emu/upstream
+	url = https://github.com/Rakashazi/emu-ex-plus-alpha.git
+[submodule "cells/nestopia/upstream"]
+	path = cells/nestopia/upstream
+	url = https://github.com/0ldsk00l/nestopia.git
+[submodule "cells/bsnes/upstream"]
+	path = cells/bsnes/upstream
+	url = https://github.com/bsnes-emu/bsnes.git
+[submodule "cells/mupen64plus/core"]
+	path = cells/mupen64plus/core
+	url = https://github.com/mupen64plus/mupen64plus-core.git
+[submodule "cells/mupen64plus/rsp-hle"]
+	path = cells/mupen64plus/rsp-hle
+	url = https://github.com/mupen64plus/mupen64plus-rsp-hle.git
+[submodule "cells/mupen64plus/gliden64"]
+	path = cells/mupen64plus/gliden64
+	url = https://github.com/gonetz/GLideN64.git
+[submodule "cells/melonds/upstream"]
+	path = cells/melonds/upstream
+	url = https://github.com/melonDS-emu/melonDS.git
+[submodule "cells/genesis_plus_gx/upstream"]
+	path = cells/genesis_plus_gx/upstream
+	url = https://github.com/ekeeke/Genesis-Plus-GX.git
+[submodule "cells/pcsx_rearmed/upstream"]
+	path = cells/pcsx_rearmed/upstream
+	url = https://github.com/notaz/pcsx_rearmed.git
+[submodule "cells/fbneo/upstream"]
+	path = cells/fbneo/upstream
+	url = https://github.com/finalburnneo/FBNeo.git

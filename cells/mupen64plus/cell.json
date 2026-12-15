@@ -1,0 +1,27 @@
+{
+  "id": "mupen64plus",
+  "name": "Mupen64Plus",
+  "abi_version": 1,
+  "systems": ["n64"],
+  "video_mode": "surface",
+  "upstream": {
+    "name": "mupen64plus-core",
+    "repo": "https://github.com/mupen64plus/mupen64plus-core",
+    "tag": "2.6.0",
+    "license": "GPL-2.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 2048, "vulkan": "none" },
+  "system_files": [],
+  "source_dir": "core",
+  "options": [
+    { "key": "render_scale", "name": "Resolución de render", "type": "choice", "default": "0",
+      "description": "Tamaño del búfer de imagen como múltiplo de la resolución nativa de la N64 (320x240). \"Ventana\" usa el tamaño de la pantalla: la más nítida y la más pesada.",
+      "choices": [ { "value": "0", "label": "Ventana" }, { "value": "1", "label": "Nativa x1" }, { "value": "2", "label": "x2" }, { "value": "3", "label": "x3" } ] },
+    { "key": "bilinear", "name": "Filtrado bilineal estándar", "type": "bool", "default": "0",
+      "description": "Apagado imita el filtro de 3 puntos de la consola; encendido es el bilineal normal de la GPU." },
+    { "key": "cpu_mode", "name": "Modo de CPU", "type": "choice", "default": "2",
+      "description": "El recompilador dinámico es el único jugable en la mayoría de juegos; los intérpretes son para diagnosticar fallos.",
+      "choices": [ { "value": "2", "label": "Recompilador dinámico" }, { "value": "1", "label": "Intérprete con caché" }, { "value": "0", "label": "Intérprete puro" } ] }
+  ],
+  "artifact_file": "libhive_mupen64plus.so"
+}

@@ -1,0 +1,27 @@
+LISTADO DE EMULADORES DEDICADOS DE CÓDIGO ABIERTO PARA ANDROID,,,,,,,,
+Únicamente proyectos 100% Open Source con repositorio público en GitHub o Forgejo (sin RetroArch/Lemuroid).,,,,,,,,
+,,,,,,,,
+Emulador / App,Categoría,Consola / Sistema Emulado,Plataforma Repo,Licencia Open Source,Soporte Turnip,Estado Mi Setup,Repositorio Oficial (URL),Características Destacadas
+GBA.emu,Nintendo,Game Boy Advance (GBA),GitHub,GPLv2,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,"Basado en VBA-M; código abierto, baja latencia, soporte de sensores y mandos."
+GBC.emu,Nintendo,Game Boy / Game Boy Color (GB / GBC),GitHub,GPLv2,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,"Basado en Gambatte; precisión exacta de ciclo para GB y GBC, shaders y guardado rápido."
+NES.emu,Nintendo,Nintendo Entertainment System (NES / Famicom),GitHub,GPLv2,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,"Basado en FCEUX; baja latencia, soporte Zapper, discos FDS y mandos externos."
+Snes9x EX+,Nintendo,Super Nintendo (SNES / Super Famicom),GitHub,GPLv2 / Snes9x,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,Estándar dedicado para SNES en Android; ligero y compatible con chips especiales.
+M64Plus FZ,Nintendo,Nintendo 64 (N64),GitHub,GPLv3,No,Pendiente,https://github.com/zurita/mupen64plus-ae,La mejor interfaz y rendimiento para N64 con perfiles de plugins (GLideN64) por juego.
+melonDS,Nintendo,Nintendo DS / DSi,GitHub,GPLv3,No,Pendiente,https://github.com/rafaelvcaetano/melonDS-android,"Alta precisión, soporte para RetroAchievements, pantallas personalizables y modo DSi."
+Azahar,Nintendo,Nintendo 3DS,GitHub,GPLv2,Sí,Pendiente,https://github.com/azahar-emu/azahar,Sucesor oficial nacido de la fusión de Lime3DS y PabloMK7; heredero directo de Citra.
+Dolphin Emulator,Nintendo,Nintendo GameCube y Wii,GitHub,GPLv2+,Sí,Pendiente,https://github.com/dolphin-emu/dolphin,"El rey indiscutible para GC/Wii; resoluciones HD, paquetes de texturas y mapeo táctil."
+Eden,Nintendo,Nintendo Switch,Forgejo,GPLv3+,Sí,Pendiente,https://git.eden-emu.dev/eden-emu/eden,Fork más activo y pulido derivado de Yuzu/Sudachi con excelente soporte de drivers Turnip.
+DuckStation,PlayStation,PlayStation 1 (PSX),GitHub,GPLv3,No,Pendiente,https://github.com/stenzek/duckstation,"Precisión impecable, corrección de geometría PGXP (sin temblor de polígonos) y escala 4K."
+ARMSX2,PlayStation,PlayStation 2 (PS2),GitHub,GPLv3,Sí,Pendiente,https://github.com/ARMSX2/ARMSX2,Emulador nativo 100% open source basado en PCSX2 para ARM64 con desarrollo activo.
+PPSSPP,PlayStation,PlayStation Portable (PSP),GitHub,GPLv2+,No,Pendiente,https://github.com/hrydgard/ppsspp,Altamente optimizado; corre casi todo el catálogo a 60 FPS en alta resolución.
+Vita3K,PlayStation,PlayStation Vita (PS Vita),GitHub,GPLv2,Sí,Pendiente,https://github.com/Vita3K/Vita3K-Android,Único emulador funcional de PS Vita en Android con soporte para títulos comerciales.
+MD.emu,Sega,Sega Genesis / Mega Drive / Master System / Sega CD,GitHub,GPLv2,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,Basado en Genesis Plus GX; emulación exacta de 8 y 16 bits de Sega incluyendo Sega CD.
+Yaba Sanshiro 2,Sega,Sega Saturn,GitHub,GPLv2,No,Pendiente,https://github.com/devmiyax/yabause,La mejor opción dedicada open source en Android para ejecutar títulos 2D y 3D de Sega Saturn.
+Flycast,Sega,Sega Dreamcast / Naomi / Atomiswave,GitHub,GPLv2,No,Pendiente,https://github.com/flyinghead/flycast,Emulación rápida y precisa de Dreamcast y placas arcade Naomi con soporte en red.
+MAME4droid (Current),Arcade / MAME,Arcade / MAME (Clásicos y 3D Arcade),GitHub,GPLv2 / BSD,No,Pendiente,https://github.com/seleuco/MAME4droid-Current,Versión moderna del port oficial de MAME en Android compatible con romsets actuales.
+FinalBurn Neo (FBNeo),Arcade / MAME,"Capcom CPS1/2/3, Neo Geo, Cave, Konami Arcade",GitHub,FBNeo License,No,Pendiente,https://github.com/finalburnneo/FBNeo,El estándar de oro open source para juegos de lucha y beat 'em up arcade.
+NEO.emu,Arcade / MAME,SNK Neo Geo AES / MVS,GitHub,GPLv2,No,Pendiente,https://github.com/Rakashazi/emu-ex-plus-alpha,Emulador dedicado de Neo Geo con soporte de Unibios y guardado rápido.
+Winlator,PC / Windows,Windows x86 / x64 (Juegos PC),GitHub,MIT / GPL,Sí,Pendiente,https://github.com/brunodev85/winlator,"Combina Wine, Box86/Box64 y DXVK/Turnip para ejecutar juegos de Windows localmente."
+EasyRPG Player,PC / Windows,RPG Maker 2000 / 2003,GitHub,GPLv3,No,Pendiente,https://github.com/EasyRPG/Player,Intérprete libre y multiplataforma para ejecutar juegos clásicos de RPG Maker 2000/2003.
+DosBox Pure / Magic DosBox Free (lDosBox),PC / Windows,MS-DOS (Juegos clásicos de PC 80s/90s),GitHub,GPLv2,No,Pendiente,https://github.com/bruenor41/dosbox,Port de código abierto de DOSBox optimizado para controles táctiles y mandos en Android.
+ScummVM,PC / Windows,"Aventuras gráficas clásicas (LucasArts, Sierra)",GitHub,GPLv3,No,Pendiente,https://github.com/scummvm/scummvm,"Motor libre nativo para Monkey Island, Grim Fandango, Broken Sword y point-and-click."
