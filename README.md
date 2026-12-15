@@ -222,3 +222,7 @@ EasyRPG Player 0.8.1.1 (GPL-3.0-or-later) with its own libraries, all pinned as 
 - **Games:** a game is a folder with `RPG_RT.ldb`. Put an empty `<anything>.easyrpg` file in that folder: Comb lists it as one game and Hive gives the cell the real path (the cell reads the folder around it). Saves go to the game's save dir, the game folder is never written. Argument 0 of the Player's command line is skipped by the Player, so the cell passes a dummy one.
 - **Not done:** no ICU (liblcf only decodes windows-1252: Western games; Japanese or Cyrillic games show broken text), no mp3 (mpg123), no Opus, no libsndfile, no external soundfont (the built-in synthesiser plays MIDI), no touch pointer, no options, no state slots (the games have their own save menu), no CI step for the libraries.
 - **Tested** on the AYN Thor with *Generica* (freeware, from the Internet Archive EasyRPG_Games collection): title, menu, new game and the name entry screen at 60 fps, started from Comb with the cell installed by the cell manager. Not tested: audio you can hear, the physical pad, saving a game, a widescreen game.
+
+## Licencia
+
+El código de este repositorio (adaptadores, scripts y CI) es MIT (`LICENSE`). Cada cell compilada sigue la licencia de su emulador, que puede ser GPL o no comercial: ver `THIRD-PARTY.md`.
