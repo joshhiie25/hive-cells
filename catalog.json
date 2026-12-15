@@ -12,12 +12,38 @@
                           "id":  "sony",
                           "name":  "Sony"
                       },
-    { "id": "snk", "name": "SNK" },
-    { "id": "arcade", "name": "Arcade" }
+                      {
+                          "id":  "snk",
+                          "name":  "SNK"
+                      },
+                      {
+                          "id":  "arcade",
+                          "name":  "Arcade"
+                      },
+                      {
+                          "id":  "pc",
+                          "name":  "PC y aventuras"
+                      }
                   ],
     "systems":  [
-    { "id": "neogeo", "name": "SNK Neo Geo", "company": "snk", "rom_extensions": [".zip"], "default_cell": "fbneo" },
-    { "id": "arcade", "name": "Arcade (FinalBurn Neo)", "company": "arcade", "rom_extensions": [".zip"], "default_cell": "fbneo" },
+                    {
+                        "id":  "neogeo",
+                        "name":  "SNK Neo Geo",
+                        "company":  "snk",
+                        "rom_extensions":  [
+                                               ".zip"
+                                           ],
+                        "default_cell":  "fbneo"
+                    },
+                    {
+                        "id":  "arcade",
+                        "name":  "Arcade (FinalBurn Neo)",
+                        "company":  "arcade",
+                        "rom_extensions":  [
+                                               ".zip"
+                                           ],
+                        "default_cell":  "fbneo"
+                    },
                     {
                         "id":  "mastersystem",
                         "name":  "Sega Master System",
@@ -124,6 +150,44 @@
                                                ".pbp"
                                            ],
                         "default_cell":  "pcsx_rearmed"
+                    },
+                    {
+                        "id":  "psp",
+                        "name":  "Sony PSP",
+                        "company":  "sony",
+                        "rom_extensions":  [
+                                               ".iso",
+                                               ".cso"
+                                           ],
+                        "default_cell":  "ppsspp"
+                    },
+                    {
+                        "id":  "dreamcast",
+                        "name":  "Sega Dreamcast",
+                        "company":  "sega",
+                        "rom_extensions":  [
+                                               ".gdi",
+                                               ".cdi"
+                                           ],
+                        "default_cell":  "flycast"
+                    },
+                    {
+                        "id":  "scummvm",
+                        "name":  "ScummVM (aventuras gráficas)",
+                        "company":  "pc",
+                        "rom_extensions":  [
+                                               ".scummvm"
+                                           ],
+                        "default_cell":  "scummvm"
+                    },
+                    {
+                        "id":  "easyrpg",
+                        "name":  "RPG Maker 2000/2003 (EasyRPG)",
+                        "company":  "pc",
+                        "rom_extensions":  [
+                                               ".easyrpg"
+                                           ],
+                        "default_cell":  "easyrpg"
                     }
                 ]
 }

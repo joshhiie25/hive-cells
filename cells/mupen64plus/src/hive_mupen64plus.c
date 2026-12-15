@@ -319,19 +319,29 @@ static hive_result c_loadstate(const char *path) { return state_job(0, path); }
 /* Settings go straight into the core's config sections; the core and GLideN64 read them when the core thread starts. */
 static hive_result c_option(const char *key, const char *value) {
     if (!S.loaded) return HIVE_ERR_STATE;
-    const char *section, *name;
+    const char *section = NULL, *name = NULL;
     m64p_type type = M64TYPE_INT;
     if (strcmp(key, "cpu_mode") == 0) {
         section = "Core"; name = "R4300Emulator";
 #ifdef HIVE_GLIDEN64
-    } else if (strcmp(key, "render_scale") == 0) {
-        section = "Video-GLideN64"; name = "UseNativeResolutionFactor";
-    } else if (strcmp(key, "bilinear") == 0) {
-        section = "Video-GLideN64"; name = "bilinearMode"; type = M64TYPE_BOOL;
-#endif
     } else {
-        return HIVE_ERR_UNSUPPORTED;
+        /* the key is the manifest option, the name is the one GLideN64 registers in its config section */
+        static const struct { const char *key, *name; m64p_type type; } G[] = {
+            { "render_scale", "UseNativeResolutionFactor", M64TYPE_INT },
+            { "bilinear", "bilinearMode", M64TYPE_BOOL },
+            { "msaa", "MultiSampling", M64TYPE_INT },
+            { "fxaa", "FXAA", M64TYPE_BOOL },
+            { "anisotropy", "anisotropy", M64TYPE_INT },
+            { "hw_lighting", "EnableHWLighting", M64TYPE_BOOL },
+            { "lod", "EnableLOD", M64TYPE_BOOL },
+            { "fb_emulation", "EnableFBEmulation", M64TYPE_BOOL },
+            { "halos", "enableHalosRemoval", M64TYPE_BOOL },
+        };
+        for (size_t i = 0; i < sizeof G / sizeof *G; i++)
+            if (strcmp(key, G[i].key) == 0) { section = "Video-GLideN64"; name = G[i].name; type = G[i].type; break; }
+#endif
     }
+    if (!section) return HIVE_ERR_UNSUPPORTED;
     int v = atoi(value);
     m64p_handle sec;
     if (ConfigOpenSection(section, &sec) != M64ERR_SUCCESS || ConfigSetParameter(sec, name, type, &v) != M64ERR_SUCCESS) return HIVE_ERR_STATE;

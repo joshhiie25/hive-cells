@@ -1,0 +1,25 @@
+{
+  "id": "flycast",
+  "name": "Flycast",
+  "abi_version": 1,
+  "systems": ["dreamcast"],
+  "video_mode": "surface",
+  "upstream": {
+    "name": "Flycast",
+    "repo": "https://github.com/flyinghead/flycast",
+    "tag": "2.7.0",
+    "commit": "5aa091fde632fb332c8d8c34e280d62dc951954c",
+    "license": "GPL-2.0-only"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 3072, "vulkan": "none" },
+  "system_files": [
+    { "name": "dc_boot.bin", "required": false, "description": "BIOS de la Dreamcast. Sin ella Flycast usa una BIOS de reemplazo propia, que arranca casi todos los juegos." },
+    { "name": "dc_flash.bin", "required": false, "description": "Memoria flash de la Dreamcast (idioma y reloj). Opcional." }
+  ],
+  "options": [
+    { "key": "resolution", "name": "Resolución de render", "type": "choice", "default": "480",
+      "description": "Líneas verticales internas. La Dreamcast nativa es 480; más alto es más nítido y pesa más en la GPU.",
+      "choices": [ { "value": "480", "label": "Nativa (480)" }, { "value": "720", "label": "720" }, { "value": "960", "label": "960" }, { "value": "1440", "label": "1440" } ] }
+  ],
+  "artifact_file": "libhive_flycast.so"
+}

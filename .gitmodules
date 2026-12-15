@@ -31,3 +31,48 @@
 [submodule "cells/fbneo/upstream"]
 	path = cells/fbneo/upstream
 	url = https://github.com/finalburnneo/FBNeo.git
+[submodule "cells/sameboy/upstream"]
+	path = cells/sameboy/upstream
+	url = https://github.com/LIJI32/SameBoy.git
+[submodule "cells/mesen/upstream"]
+	path = cells/mesen/upstream
+	url = https://github.com/SourMesen/Mesen.git
+[submodule "cells/ppsspp/upstream"]
+	path = cells/ppsspp/upstream
+	url = https://github.com/hrydgard/ppsspp.git
+[submodule "cells/flycast/upstream"]
+	path = cells/flycast/upstream
+	url = https://github.com/flyinghead/flycast.git
+[submodule "cells/scummvm/upstream"]
+	path = cells/scummvm/upstream
+	url = https://github.com/scummvm/scummvm.git
+[submodule "cells/easyrpg/upstream"]
+	path = cells/easyrpg/upstream
+	url = https://github.com/EasyRPG/Player.git
+[submodule "cells/easyrpg/deps/liblcf"]
+	path = cells/easyrpg/deps/liblcf
+	url = https://github.com/EasyRPG/liblcf.git
+[submodule "cells/easyrpg/deps/libpng"]
+	path = cells/easyrpg/deps/libpng
+	url = https://github.com/glennrp/libpng.git
+[submodule "cells/easyrpg/deps/fmt"]
+	path = cells/easyrpg/deps/fmt
+	url = https://github.com/fmtlib/fmt.git
+[submodule "cells/easyrpg/deps/pixman"]
+	path = cells/easyrpg/deps/pixman
+	url = https://gitlab.freedesktop.org/pixman/pixman.git
+[submodule "cells/easyrpg/deps/expat"]
+	path = cells/easyrpg/deps/expat
+	url = https://github.com/libexpat/libexpat.git
+[submodule "cells/easyrpg/deps/freetype"]
+	path = cells/easyrpg/deps/freetype
+	url = https://github.com/freetype/freetype.git
+[submodule "cells/easyrpg/deps/libogg"]
+	path = cells/easyrpg/deps/libogg
+	url = https://github.com/xiph/ogg.git
+[submodule "cells/easyrpg/deps/libvorbis"]
+	path = cells/easyrpg/deps/libvorbis
+	url = https://github.com/xiph/vorbis.git
+[submodule "cells/easyrpg/deps/inih"]
+	path = cells/easyrpg/deps/inih
+	url = https://github.com/benhoyt/inih.git

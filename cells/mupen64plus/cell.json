@@ -21,7 +21,23 @@
       "description": "Apagado imita el filtro de 3 puntos de la consola; encendido es el bilineal normal de la GPU." },
     { "key": "cpu_mode", "name": "Modo de CPU", "type": "choice", "default": "2",
       "description": "El recompilador dinámico es el único jugable en la mayoría de juegos; los intérpretes son para diagnosticar fallos.",
-      "choices": [ { "value": "2", "label": "Recompilador dinámico" }, { "value": "1", "label": "Intérprete con caché" }, { "value": "0", "label": "Intérprete puro" } ] }
+      "choices": [ { "value": "2", "label": "Recompilador dinámico" }, { "value": "1", "label": "Intérprete con caché" }, { "value": "0", "label": "Intérprete puro" } ] },
+    { "key": "msaa", "name": "Antialiasing MSAA", "type": "choice", "default": "0", "systems": ["n64"],
+      "description": "Suaviza los bordes de los polígonos. Cuesta bastante GPU; en la pantalla del Thor 2x o 4x suele bastar.",
+      "choices": [ { "value": "0", "label": "Desactivado" }, { "value": "2", "label": "2x" }, { "value": "4", "label": "4x" }, { "value": "8", "label": "8x" } ] },
+    { "key": "fxaa", "name": "Antialiasing FXAA", "type": "bool", "default": "0",
+      "description": "Suavizado barato aplicado a toda la imagen; mucho más ligero que MSAA, deja la imagen un poco borrosa." },
+    { "key": "anisotropy", "name": "Filtrado anisotrópico", "type": "choice", "default": "0",
+      "description": "Texturas más nítidas en superficies vistas de lado, como el suelo.",
+      "choices": [ { "value": "0", "label": "Desactivado" }, { "value": "2", "label": "2x" }, { "value": "4", "label": "4x" }, { "value": "8", "label": "8x" }, { "value": "16", "label": "16x" } ] },
+    { "key": "hw_lighting", "name": "Iluminación por píxel", "type": "bool", "default": "0",
+      "description": "Calcula la luz en cada píxel en vez de por vértice; se ve mejor y pesa más." },
+    { "key": "lod", "name": "Emulación de LOD", "type": "bool", "default": "1",
+      "description": "Imita el nivel de detalle de las texturas de la N64. Apagarlo ahorra GPU pero algunos juegos pierden detalle." },
+    { "key": "fb_emulation", "name": "Emulación de búfer de imagen", "type": "bool", "default": "1",
+      "description": "Necesaria para efectos como reflejos, sombras y pantallas dentro del juego. Apagarla acelera mucho pero rompe esos efectos." },
+    { "key": "halos", "name": "Quitar halos", "type": "bool", "default": "0",
+      "description": "Quita el borde claro que aparece alrededor de las texturas filtradas en algunos juegos." }
   ],
   "artifact_file": "libhive_mupen64plus.so"
 }

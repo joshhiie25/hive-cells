@@ -1,0 +1,25 @@
+{
+  "id": "sameboy",
+  "name": "SameBoy",
+  "abi_version": 1,
+  "systems": ["gb", "gbc"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "SameBoy",
+    "repo": "https://github.com/LIJI32/SameBoy",
+    "tag": "1.0.5",
+    "commit": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+    "license": "MIT"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 256, "vulkan": "none" },
+  "system_files": [],
+  "options": [
+    { "key": "color_correction", "name": "Corrección de color", "type": "choice", "default": "balanced", "systems": ["gb", "gbc"],
+      "description": "Cómo se acercan los colores a la pantalla original de la Game Boy Color: sin corrección son los valores crudos.",
+      "choices": [ { "value": "off", "label": "Ninguna" }, { "value": "balanced", "label": "Equilibrada" }, { "value": "boost", "label": "Más contraste" }, { "value": "accurate", "label": "Fiel a la pantalla" } ] },
+    { "key": "dmg_palette", "name": "Paleta de la Game Boy original", "type": "choice", "default": "grey", "systems": ["gb"],
+      "description": "Solo para juegos de Game Boy en blanco y negro (no los de Color).",
+      "choices": [ { "value": "grey", "label": "Grises" }, { "value": "dmg", "label": "Verde (DMG)" }, { "value": "mgb", "label": "Pocket" }, { "value": "light", "label": "Light" } ] }
+  ],
+  "artifact_file": "libhive_sameboy.so"
+}

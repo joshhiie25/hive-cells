@@ -1,0 +1,18 @@
+{
+  "id": "scummvm",
+  "name": "ScummVM",
+  "abi_version": 1,
+  "systems": ["scummvm"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "ScummVM",
+    "repo": "https://github.com/scummvm/scummvm",
+    "tag": "2026.4.0",
+    "commit": "7d2709da5136866589f7602f5f5a7b17de03420e",
+    "license": "GPL-3.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 1024, "vulkan": "none" },
+  "system_files": [],
+  "options": [],
+  "artifact_file": "libhive_scummvm.so"
+}

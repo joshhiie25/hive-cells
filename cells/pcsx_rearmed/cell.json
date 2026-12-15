@@ -15,5 +15,21 @@
   "system_files": [
     { "name": "scph5501.bin", "required": false, "description": "Optional PlayStation BIOS (any 512 KiB BIOS image in the system folder is found by content). Without one the cell uses the core's built-in replacement, which runs most games with some problems." }
   ],
+  "options": [
+    { "key": "hires", "name": "Resolución mejorada", "type": "bool", "default": "0",
+      "description": "Dibuja las pantallas 3D al doble de resolución. Se ve más nítido; cuesta más y algunos juegos muestran fallos en los bordes de los polígonos." },
+    { "key": "hires_no_main", "name": "Mejorada solo en 3D", "type": "bool", "default": "0",
+      "description": "Con la resolución mejorada activa, deja los menús y las imágenes 2D a la resolución original en una capa aparte." },
+    { "key": "tex_adjust", "name": "Ajuste de texturas", "type": "bool", "default": "0",
+      "description": "Corrige texturas desalineadas cuando la resolución mejorada está activa. Puede arreglar costuras y romper otros juegos." },
+    { "key": "interlace", "name": "Entrelazado", "type": "choice", "default": "2",
+      "description": "Qué hace con los juegos que usan vídeo entrelazado (los que tienen un parpadeo fino en pantalla).",
+      "choices": [ { "value": "2", "label": "Automático" }, { "value": "1", "label": "Siempre" }, { "value": "0", "label": "Nunca" } ] },
+    { "key": "interpolation", "name": "Interpolación del sonido", "type": "choice", "default": "1",
+      "description": "Suaviza las muestras del sintetizador. Más calidad cuesta algo de CPU.",
+      "choices": [ { "value": "0", "label": "Ninguna" }, { "value": "1", "label": "Simple" }, { "value": "2", "label": "Gaussiana" }, { "value": "3", "label": "Cúbica" } ] },
+    { "key": "reverb", "name": "Reverberación", "type": "bool", "default": "1",
+      "description": "Efecto de eco de muchos juegos. Apagarlo ahorra CPU en dispositivos lentos." }
+  ],
   "artifact_file": "libhive_pcsx_rearmed.so"
 }

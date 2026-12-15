@@ -1,0 +1,4 @@
+{
+  global: hive_cell_entry;
+  local: *;
+};

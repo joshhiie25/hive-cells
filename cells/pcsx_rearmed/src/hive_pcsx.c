@@ -32,6 +32,7 @@
 #include "libpcsxcore/psxmem_map.h"
 #include "libpcsxcore/gpu.h"
 #include "plugins/dfsound/out.h"
+#include "plugins/dfsound/spu_config.h"
 #include "frontend/cspace.h"
 #include "frontend/main.h"
 #include "frontend/plugin.h"
@@ -427,6 +428,31 @@ static void cell_unload(void) {
 
 static void cell_shutdown(void) { cell_unload(); }
 
+/* Settings arrive after load(), before the first frame. Only the ones the core re-reads while running are offered: the CPU
+ * core and the region are fixed when the core starts, so they are not options. */
+static hive_result cell_set_option(const char *key, const char *value) {
+    int v;
+    if (!key || !value) return HIVE_ERR_INVALID_ARG;
+    if (!S.core_up) return HIVE_ERR_STATE;
+    v = atoi(value);
+    if (!strcmp(key, "hires")) pl_rearmed_cbs.gpu_neon.enhancement_enable = v != 0;
+    else if (!strcmp(key, "hires_no_main")) pl_rearmed_cbs.gpu_neon.enhancement_no_main = v != 0;
+    else if (!strcmp(key, "tex_adjust")) pl_rearmed_cbs.gpu_neon.enhancement_tex_adj = v != 0;
+    else if (!strcmp(key, "interlace")) {
+        if (v < 0 || v > 2) return HIVE_ERR_INVALID_ARG;
+        pl_rearmed_cbs.gpu_neon.allow_interlace = v; /* 0 off, 1 on, 2 automatic */
+    } else if (!strcmp(key, "interpolation")) {
+        if (v < 0 || v > 3) return HIVE_ERR_INVALID_ARG;
+        spu_config.iUseInterpolation = v;
+        return HIVE_OK;
+    } else if (!strcmp(key, "reverb")) {
+        spu_config.iUseReverb = v != 0;
+        return HIVE_OK;
+    } else return HIVE_ERR_UNSUPPORTED;
+    plugin_call_rearmed_cbs(); /* hands the new gpu settings to the video plugin */
+    return HIVE_OK;
+}
+
 static const hive_cell_api API = {
     .struct_size = sizeof(hive_cell_api),
     .abi_version = HIVE_ABI_VERSION,
@@ -435,6 +461,7 @@ static const hive_cell_api API = {
     .init = cell_init,
     .load = cell_load,
     .get_av_info = cell_get_av_info,
+    .set_option = cell_set_option,
     .run_frame = cell_run_frame,
     .set_pad = cell_set_pad,
     .save_state = cell_save_state,

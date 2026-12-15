@@ -1,0 +1,18 @@
+{
+  "id": "easyrpg",
+  "name": "EasyRPG Player",
+  "abi_version": 1,
+  "systems": ["easyrpg"],
+  "video_mode": "software",
+  "upstream": {
+    "name": "EasyRPG Player",
+    "repo": "https://github.com/EasyRPG/Player",
+    "tag": "0.8.1.1",
+    "commit": "78328fa29f465315291e161130e6682f69410370",
+    "license": "GPL-3.0-or-later"
+  },
+  "requirements": { "min_android_sdk": 26, "min_ram_mb": 256, "vulkan": "none" },
+  "system_files": [],
+  "options": [],
+  "artifact_file": "libhive_easyrpg.so"
+}

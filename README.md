@@ -80,7 +80,7 @@ python tools/publish.py index                # escribe out/index.json + out/inde
 
 ## Opciones de las cells
 
-`cell.json` puede llevar `options` (esquema en `hive-abi`); `publish.py add` lo valida y `check_options` rechaza claves repetidas o valores por defecto ilegales. La cell las recibe en `set_option`: mgba `idle_optimization` (GBA); mupen64plus `cpu_mode`, y con GLideN64 `render_scale` y `bilinear`. Las demás cells aún no declaran ninguna. `publish.py`, `build_android.py` y `upstream_check.py` leen los JSON como UTF-8 (en Windows el valor por defecto rompía los acentos).
+`cell.json` puede llevar `options` (esquema en `hive-abi`); `publish.py add` lo valida y `check_options` rechaza claves repetidas o valores por defecto ilegales. La cell las recibe en `set_option`: mgba `idle_optimization` (GBA); mupen64plus `cpu_mode`, y con GLideN64 `render_scale`, `bilinear`, `msaa`, `fxaa`, `anisotropy`, `hw_lighting`, `lod`, `fb_emulation` y `halos`; pcsx_rearmed `hires`, `hires_no_main`, `tex_adjust`, `interlace`, `interpolation` y `reverb`; ppsspp `resolution`, `cpu_core`, `language`, `tex_filtering`, `anisotropy` y `frameskip`; melonds `screen_layout`; sameboy `color_correction` y `dmg_palette`; mesen `region` y `sprite_limit`. Las demás cells aún no declaran ninguna. **Por qué no todas:** una opción solo vale si el núcleo la relee con el juego en marcha o antes del primer cuadro, y `set_option` llega después de `load()`. Quedaron fuera a propósito la región de Mega Drive (el núcleo la decide al cargar la ROM), el filtro de audio y el límite de sprites de Genesis Plus GX (los aplica el frontend libretro, no el núcleo), los dip switches de FBNeo (son por juego y el manifest declara opciones fijas) y el modelo de Game Boy de mGBA (también se decide al cargar). `publish.py`, `build_android.py` y `upstream_check.py` leen los JSON como UTF-8 (en Windows el valor por defecto rompía los acentos).
 
 ## CI (GitHub Actions)
 
@@ -157,3 +157,68 @@ ext_disc (miembro opcional del contrato): abre la tapa emulada, mete la siguient
 - **Tamaño:** 44 MB (con las relocalizaciones empaquetadas con `--pack-dyn-relocs=android`; la cell pide Android 9). Casi todo es código de los drivers.
 - **Probado en el Thor:** Art of Fighting, Metal Slug, Stakes Winner (Neo Geo) y Street Fighter II (CPS1) a ~60 fps, con colores correctos, monedas y Start del overlay, estados guardados y cargados, y la cell instalada desde Comb (`2026.12.14+hive.2`). El smoke test (`tests/smoke_fbneo.c`) pasa en el Thor sin set (rechaza basura) y con `aof.zip` (300 fotogramas, estado, reset y recarga).
 - **Sin probar:** sonido audible, mando físico, juegos verticales, CPS2/CPS3/Cave, juegos con varios discos o CD, la batería/NVRAM de FBNeo con una partida real, y los romsets de `mame/` que no coincidan con la versión de FBNeo (el núcleo avisa con `could not start this set`). No hay opciones declaradas (dip switches, región, modo test) y `neogeo.zip` ausente da el mismo error genérico.
+
+## Cell `sameboy` (Game Boy y Game Boy Color, segunda opción junto a mGBA)
+
+- **Upstream:** SameBoy v1.0.5 (commit `ea667ad`), licencia **MIT**, sin restricciones para compartir ni monetizar. Compila los 13 archivos de `Core/` (los mismos que su build de libretro, pero sin libretro) con depurador, trucos y rebobinado apagados; la hora real sí queda activa para el reloj de Pokémon Oro/Plata. La librería pesa 200 KB.
+- **Por qué dos cells para el mismo sistema:** mGBA es el estándar completo y SameBoy es el más exacto en GB/GBC (colores de la pantalla original, temporizaciones). El botón `Cell:` del detalle de un juego en Comb alterna entre ambas.
+- **Boot ROMs:** SameBoy no arranca sin ellas, y las suyas son de código abierto (MIT, escritas por el autor): `upstream/BootROMs/*.asm`. Van incrustadas en `src/boot_roms.c` (DMG y CGB rápida, 2,5 KB), generado por `tools/gen_boot_roms.py`. Hay que repetirlo al subir el upstream: compilar `.asm` con RGBDS (probado con 1.0.4: `rgbgfx -Z -u -c embedded` el logo, `pb12.c` para comprimirlo, `rgbasm` + `rgblink -x`) y pasar la carpeta al script. Atajo: ese paso no está en el CI; el `.c` va commiteado.
+- **Hardware:** un `.gbc`, o un `.gb` con la bandera de color (byte `0x143`), corre como Game Boy Color (CGB-E); el resto como Game Boy original (DMG-B). Sin el marco de Super Game Boy (160x144).
+- **Opciones:** `color_correction` (ninguna, equilibrada por defecto, más contraste, fiel a la pantalla) y `dmg_palette` (grises, verde DMG, Pocket, Light; solo para juegos de Game Boy sin color). Se aplican al abrir el juego.
+- **Guardado:** `battery.sav` en la carpeta del juego, en el formato VBA (RAM más RTC). **mGBA y SameBoy comparten esa carpeta y archivo**, y un juego sin reloj funciona con ambos, pero el RTC (Pokémon Oro/Plata/Cristal) lo guarda cada cell a su manera: no cambies de cell a mitad de partida con un juego de reloj sin probar. Los estados son por cell (`state-sameboy-N.sav`, 116 KB).
+- **Probado en el Thor:** el smoke test de GB y GBC (ROM sintética, 160x144, estados, reset, recarga) y tu Pokémon Plata, instalada desde Comb (`1.0.5+hive.1`): intro en color, menú, "Juego nuevo" y el diálogo del profesor a ~60 fps, y un estado guardado y cargado devuelve el diálogo anterior.
+- **Sin probar:** sonido audible, mando físico, guardar partida en el juego (el `battery.sav` y el RTC con un juego real), cartuchos con cámara, infrarrojos, MBC raros, y Windows (no hay `ctest`).
+
+## Cell `mesen` (NES, segunda opción junto a Nestopia)
+
+- **Núcleo:** Mesen 0.9.9 (GPL-3.0), solo NES/Famicom. Es de 2019 y ya no recibe versiones; se eligió por exactitud (más preciso que Nestopia) y por traer FDS y VS System. Mesen2, su sucesor, tiene el núcleo pegado a su interfaz y no se separa con poco trabajo.
+- **Sin libretro:** `src/hive_mesen.cpp` conecta un dispositivo de vídeo, uno de audio y un gestor de teclas a `Console` de Mesen, igual que hace su adaptador de libretro pero hablando hive-abi. Los píxeles se convierten de ARGB a R,G,B,X.
+- **Compilación:** el `CMakeLists.txt` lee la lista de fuentes de `upstream/Libretro/Makefile.common` (155 archivos), así que sigue el pin sin copiarla. La base de datos de juegos (`MesenDB.inc`) va incrustada: sin ella no elige bien mapper ni mandos.
+- **Opciones:** `region` (automática, NTSC, PAL, Dendy) y `sprite_limit` (original o quitado).
+- **FDS:** L inserta el siguiente disco y R lo da vuelta. Necesita `disksys.rom` (declarado en `system_files`) en la carpeta de sistema.
+- **Probado en el Thor:** smoke test (256x240, audio, estados), instalada desde Comb como `0.9.9+hive.1`, Super Mario Bros 3 a 60 fps con colores correctos, Start y A del overlay, y guardar/cargar estado (volvió del cambio de pantalla al título).
+- **Sin probar:** sonido audible, mando físico, un juego con batería (guardado real), FDS y VS System, PAL, cartuchos con mappers raros, Windows (sin `ctest`) y las dos opciones.
+- **Tamaño:** 3,9 MB la librería (sin símbolos).
+
+## Cell `ppsspp` (PlayStation Portable)
+
+PPSSPP v2.0 (`30ac244`, GPL-2.0-or-later; FFmpeg 3.0.2 vendored, LGPL) sobre su propia API, sin libretro. Vídeo en modo superficie: la cell crea su contexto EGL/GLES3 y PPSSPP dibuja en la ventana de Hive; la CPU de la PSP corre en su hilo y el GL en el hilo de emulación de Hive.
+
+- **Compilar:** `CMakeLists.txt` lee la lista de fuentes del `libretro/Makefile.common` del upstream con el `make` del NDK (886 fuentes, menos los 7 archivos del frontend de libretro) y compila FFmpeg aparte. **GNU make no tolera espacios ni acentos en la ruta**: compilar desde un enlace sin ellos (`C:\hive-work`). `build_android.py` resuelve la ruta real y falla en este PC; en el CI no hay problema. Librería: 21 MB recortada.
+- **Assets incrustados:** `tools/gen_assets.py` empaqueta `compat.ini`, el atlas de PPGe, `langregion.ini` y las fuentes `flash0` (5,7 MB comprimido) y la cell los escribe en `<system_dir>/PPSSPP` al arrancar, una vez por versión. No hay que instalar nada a mano.
+- **Contenido:** abre el disco por ruta (ISO, CSO, PBP, ELF). No admite `.zip`. Hive reconoce `.iso` y `.cso` como PSP.
+- **Opciones:** `resolution` (x1 a x4, por defecto x2) y `cpu_core` (dinarec, IR, intérprete).
+- **Probado en el Thor (Patapon 1, instalada desde Comb):** arranca, dibuja con la tipografía del juego, menú y escena de introducción, overlay con stick y ✕○□△, estados guardados y cargados en la escena de introducción.
+- **Sin probar:** sonido audible; mando físico; rendimiento en juegos 3D pesados (Hive marcó ~30 fps en Patapon con la CPU casi ociosa, probablemente porque el juego es de 30 fps, sin confirmar); guardado de partida del juego (memory stick en `saves/psp/<id>/PSP`); estados entre versiones de la cell; `.zip`; PBP; Vulkan; CI.
+- **Opciones:** además de `resolution` y `cpu_core`, `language` (solo vale antes de arrancar el juego: se elige al abrirlo), `tex_filtering`, `anisotropy` y `frameskip`. Probado en el Thor con Patapon: con `language=3` los diálogos salieron en español; filtro y anisotrópico aplicados sin fallos. **Sin probar:** que el filtrado y el salto de cuadros cambien la imagen con juegos 3D, y la región.
+## Cell `flycast` (Sega Dreamcast)
+
+Flycast v2.7 (`5aa091f`, GPL-2.0-only) sobre su propio núcleo, sin libretro. Vídeo en modo superficie: la cell crea el contexto EGL/GLES3 de Flycast sobre la `ANativeWindow` de Hive y `run_frame` es una vuelta de su bucle de render; el SH4 corre en su hilo propio.
+
+- **Cómo se compila:** el `CMakeLists.txt` incluye el proyecto Android de Flycast como subproyecto y sustituye solo el shell JNI por `src/hive_flycast.cpp` (anula `add_subdirectory` para saltar `android-studio` y filtra `SWAPPY`). Vulkan, Breakpad, Lua y Discord apagados; solo GLES.
+- **Lo que hace el adaptador:** audio por `AudioBackend` propio (slug `hive`), mando por un `GamepadDevice` (A/B/X/Y en las posiciones de la Dreamcast, L/R como gatillos analógicos), estados con `dc_serialize` (~36 MB por estado, sin comprimir) y los 16 símbolos de plataforma que antes daba `Android.cpp` (red, locale, almacenamiento...) como vacíos.
+- **Discos:** `.gdi` y `.cdi` (el `.cue` va a PS1, no a Dreamcast). Necesita la ruta del archivo, así que un zip no sirve: Comb no lista zips de `dreamcast/`. Sin `dc_boot.bin` Flycast usa su BIOS de reemplazo (REIOS) y arranca casi todo.
+- **Opciones:** `resolution` (480, 720, 960, 1440).
+- **Probado en el Thor:** Crazy Taxi desde su `.gdi` a 60 fps con colores correctos, mando (el botón A avanza los menús) y guardar/cargar estado desde el menú de Hive.
+- **Sin probar:** sonido audible, mando físico, juegos 3D pesados (rendimiento), discos PAL (se pacen a 60 Hz), `.chd` y `.cdi`, VMU compartida entre juegos, Naomi/Atomiswave (no están en el catálogo) y la BIOS real de `dc_boot.bin`.
+
+## Cell `scummvm` (aventuras gráficas: ScummVM 2026.4.0, GPL-3.0)
+
+ScummVM es un programa, no una librería: `scummvm_main()` no vuelve hasta que acaba el juego. La cell lo corre en su propio hilo con un backend de Hive (`src/hive_scummvm.cpp`, sustituye al backend `null` de ScummVM) y `run_frame` hace de puente: escala la última imagen (más cursor y GUI) a un cuadro fijo de 640x480, pide al mezclador exactamente un cuadro de audio (44,1 kHz) y traduce el mando y el toque a eventos de ratón y teclado.
+
+- **Un juego** es un archivo de texto `.scummvm` dentro de su carpeta, con el id del juego en la primera línea (por ejemplo `queen`); la carpeta del archivo es la ruta del juego. Un `.scummvm` sin id válido deja que ScummVM detecte el juego.
+- **Compilación:** ScummVM no tiene CMake. Se corre su `configure` con el NDK (`--backend=null`, motores scumm, sky, queen, sci, agi, kyra, lure y drascula) y su `make`, y el `CMakeLists.txt` de la cell enlaza esos objetos con el backend. Los datos de los motores (`dists/engine-data`, 4,5 MB) van dentro de la librería y se escriben en la caché al iniciar.
+- **Entrada:** un toque en la imagen es el ratón (la cell implementa `set_pointer`); A es clic izquierdo, B clic derecho, X es Esc, Y salta diálogo y Start abre el menú de ScummVM. Guardar partida se hace con ese menú (carpeta de guardados del juego); los estados de Hive no se soportan.
+- **Probado en el Thor** con *Flight of the Amazon Queen* (juego libre de scummvm.org): intro, título y créditos a 60 fps con los colores correctos, menú de ScummVM y clic en "Resume" con un toque.
+- **Sin probar:** audio audible, guardar y cargar partida, el mando físico, los demás motores, juegos de 640x400 o en color de 16 bits, y la compilación en el CI (los objetos de ScummVM se generan aparte, como las cabeceras de `fbneo`).
+- **Límites conocidos:** la GUI de ScummVM usa su tema integrado y sale pequeña dentro del cuadro; la cadena de versión que imprime la cell dice `hive.0` porque no se pasó `HIVE_CELL_VERSION` al compilar.
+
+## Cell `easyrpg` (RPG Maker 2000/2003)
+
+EasyRPG Player 0.8.1.1 (GPL-3.0-or-later) with its own libraries, all pinned as submodules in `cells/easyrpg/` (`upstream` = the Player, `deps/` = liblcf, libpng, fmt, pixman, expat, freetype, ogg, vorbis, inih).
+
+- **Build:** `tools/build_deps.py --ndk <ndk> --cmake-bin <cmake dir> --out <dir>` builds the libraries (static, arm64, API 26) into `<dir>/prefix`; then `cmake -DEASYRPG_DEPS=<dir>/prefix ...` builds the cell. The Player's own CMake is not used: its source list is read from it, so a submodule bump follows by itself. pixman and inih ship meson only, so `tools/pixman` and `tools/inih` rebuild them from their sources (pixman without NEON: plain C).
+- **Platform layer:** `src/hive_easyrpg.cpp` is the Player's platform for Hive (`HiveUi`, audio, pad, files), written against the Player's own classes, no libretro. `src/hive_ui.h` is force-included (`-include`) and does two jobs without touching upstream: it replaces the Player's clock with a counter that `run_frame` advances one frame at a time, and declares `HiveUi` for `-DPLAYER_UI=HiveUi`. The Player's Android code needs SDL and JNI, so `filesystem_root.cpp` and `filefinder_rtp.cpp` are built with `-U__ANDROID__` (and `setenv("HOME")`, a stub registry reader and the three `EpAndroid` globals fill the gaps that creates). **Fragile on purpose:** a new Player version can break these stubs; the build fails loudly when it does.
+- **Games:** a game is a folder with `RPG_RT.ldb`. Put an empty `<anything>.easyrpg` file in that folder: Comb lists it as one game and Hive gives the cell the real path (the cell reads the folder around it). Saves go to the game's save dir, the game folder is never written. Argument 0 of the Player's command line is skipped by the Player, so the cell passes a dummy one.
+- **Not done:** no ICU (liblcf only decodes windows-1252: Western games; Japanese or Cyrillic games show broken text), no mp3 (mpg123), no Opus, no libsndfile, no external soundfont (the built-in synthesiser plays MIDI), no touch pointer, no options, no state slots (the games have their own save menu), no CI step for the libraries.
+- **Tested** on the AYN Thor with *Generica* (freeware, from the Internet Archive EasyRPG_Games collection): title, menu, new game and the name entry screen at 60 fps, started from Comb with the cell installed by the cell manager. Not tested: audio you can hear, the physical pad, saving a game, a widescreen game.
