@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:48:41Z",
+  "generated_at": "2026-12-16T00:51:46Z",
   "companies": [
     {
       "id": "nintendo",
@@ -193,6 +193,23 @@
     }
   ],
   "cells": [
+    {
+      "id": "mesen",
+      "name": "Mesen",
+      "systems": [
+        "nes"
+      ],
+      "channels": {
+        "stable": "0.9.9+hive.1"
+      },
+      "versions": [
+        {
+          "version": "0.9.9+hive.1",
+          "manifest_url": "cells/mesen/0.9.9+hive.1/manifest.json",
+          "manifest_sha256": "e6febfb97adb137d101cb2747975357f1867689fdd87fbad646b0b02e0036fa2"
+        }
+      ]
+    },
     {
       "id": "mgba",
       "name": "mGBA",

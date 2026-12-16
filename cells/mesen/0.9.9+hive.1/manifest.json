@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "mesen",
+  "name": "Mesen",
+  "abi_version": 1,
+  "systems": [
+    "nes"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "Mesen",
+    "repo": "https://github.com/SourMesen/Mesen",
+    "tag": "0.9.9",
+    "license": "GPL-3.0-only"
+  },
+  "requirements": {
+    "min_android_sdk": 26,
+    "min_ram_mb": 256,
+    "vulkan": "none"
+  },
+  "system_files": [
+    {
+      "name": "disksys.rom",
+      "required": false,
+      "description": "BIOS del Famicom Disk System; solo para juegos .fds."
+    }
+  ],
+  "options": [
+    {
+      "key": "region",
+      "name": "Regi\u00f3n",
+      "type": "choice",
+      "default": "auto",
+      "systems": [
+        "nes"
+      ],
+      "description": "Velocidad y v\u00eddeo de la consola: autom\u00e1tica seg\u00fan el juego, o forzar NTSC (60 Hz), PAL (50 Hz) o Dendy.",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "Autom\u00e1tica"
+        },
+        {
+          "value": "ntsc",
+          "label": "NTSC"
+        },
+        {
+          "value": "pal",
+          "label": "PAL"
+        },
+        {
+          "value": "dendy",
+          "label": "Dendy"
+        }
+      ]
+    },
+    {
+      "key": "sprite_limit",
+      "name": "L\u00edmite de sprites",
+      "type": "choice",
+      "default": "on",
+      "systems": [
+        "nes"
+      ],
+      "description": "La consola real solo dibuja 8 sprites por l\u00ednea, y por eso los juegos parpadean. Quitarlo evita el parpadeo pero ya no es fiel.",
+      "choices": [
+        {
+          "value": "on",
+          "label": "Original (parpadeo)"
+        },
+        {
+          "value": "off",
+          "label": "Quitado"
+        }
+      ]
+    }
+  ],
+  "version": "0.9.9+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_mesen.so",
+      "sha256": "a981e3784f7c7e77c753aac98f19bfc47b9602e125ac45e1d01da1013aa6f0aa",
+      "size": 4061992
+    }
+  ]
+}
