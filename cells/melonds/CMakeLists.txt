@@ -19,6 +19,8 @@ file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/gen/version.h"
 "#define MELONDS_URL \"https://melonds.kuribo64.net\"\n#define MELONDS_VERSION_BASE \"1.1\"\n#define MELONDS_VERSION_SUFFIX \"\"\n#define MELONDS_VERSION MELONDS_VERSION_BASE MELONDS_VERSION_SUFFIX\n")
 
 set(BUILD_SHARED_LIBS OFF)
+# teakra is a static library linked into a shared object: Linux refuses non-PIC objects there (Android defaults to PIC)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_subdirectory("${MELON}/teakra" "${CMAKE_CURRENT_BINARY_DIR}/teakra" EXCLUDE_FROM_ALL)
 
 add_library(hive_melonds SHARED ${CORE_SOURCES} ${C_SOURCES} src/hive_melonds.cpp)

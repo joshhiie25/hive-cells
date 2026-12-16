@@ -38,6 +38,9 @@ target_compile_definitions(hive_bsnes PRIVATE HIVE_CELL_VERSION="${HIVE_CELL_VER
 # resources.hpp (the IPL ROM and the board database) lives in the libretro target; it is only data.
 target_include_directories(hive_bsnes PRIVATE ${BS} ${UP} ${BS}/target-libretro "${HIVE_ABI_INCLUDE}")
 if(NOT MSVC)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(hive_bsnes PRIVATE -include stdexcept) # nall uses std::runtime_error without including it; clang gets it transitively, GCC does not
+  endif()
   target_compile_options(hive_bsnes PRIVATE -fvisibility=hidden -fno-strict-aliasing -fwrapv -w -Wno-narrowing -Wno-multichar)
   target_compile_options(bsnes_c PRIVATE -fvisibility=hidden -w -Wno-multichar)
   target_link_options(hive_bsnes PRIVATE -Wl,--exclude-libs,ALL)

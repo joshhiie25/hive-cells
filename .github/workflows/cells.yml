@@ -48,9 +48,9 @@ jobs:
             echo "GEN_DEFINE=--define FBNEO_GEN=$RUNNER_TEMP/gen" >> "$GITHUB_ENV"
             echo "GEN_CMAKE=-DFBNEO_GEN=$RUNNER_TEMP/gen" >> "$GITHUB_ENV"
           fi
-      # shortcut: fbneo and pcsx_rearmed are Android/ARM cells, so their host build and smoke test do not apply; they are tested on a device.
+      # shortcut: these cells are Android/ARM or GLES only (dynarec, GL headers), so their host build and smoke test do not apply; they are tested on a device.
       - name: Host build and smoke test
-        if: env.CELL != 'fbneo' && env.CELL != 'pcsx_rearmed'
+        if: ${{ !contains(fromJSON('["fbneo","pcsx_rearmed","mupen64plus","flycast","ppsspp"]'), env.CELL) }}
         working-directory: hive-cells
         run: |
           cmake -S cells/$CELL -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release $GEN_CMAKE
