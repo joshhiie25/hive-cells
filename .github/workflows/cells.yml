@@ -25,8 +25,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: hive-cells
-          submodules: recursive
           fetch-depth: 0
+      # only the emulator this run builds (cells/<id>/ holds all its upstream projects); full history, because build_android.py checks the pinned tag with git describe
+      - name: Upstream sources of this cell
+        working-directory: hive-cells
+        run: git submodule update --init --recursive -- cells/$CELL
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/hive-abi
