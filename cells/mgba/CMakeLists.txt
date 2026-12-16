@@ -14,6 +14,8 @@ set(BUILD_STATIC ON CACHE BOOL "" FORCE)
 set(USE_EPOXY OFF CACHE STRING "" FORCE)
 # mGBA 0.10.5 declares cmake_minimum_required 2.8; CMake 4 refuses that without this.
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+# the static libmgba ends up inside a shared object; Linux refuses non-PIC objects there (Android defaults to PIC, so only the CI host build hit this)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_subdirectory(upstream EXCLUDE_FROM_ALL)
 
 # struct mCore changes layout with these macros, so the cell must see the same ones.
