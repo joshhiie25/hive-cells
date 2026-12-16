@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-16T00:44:13Z",
+  "companies": [
+    {
+      "id": "nintendo",
+      "name": "Nintendo"
+    },
+    {
+      "id": "sega",
+      "name": "Sega"
+    },
+    {
+      "id": "sony",
+      "name": "Sony"
+    },
+    {
+      "id": "snk",
+      "name": "SNK"
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade"
+    },
+    {
+      "id": "pc",
+      "name": "PC y aventuras"
+    }
+  ],
+  "systems": [
+    {
+      "id": "neogeo",
+      "name": "SNK Neo Geo",
+      "company": "snk",
+      "rom_extensions": [
+        ".zip"
+      ],
+      "default_cell": "fbneo"
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade (FinalBurn Neo)",
+      "company": "arcade",
+      "rom_extensions": [
+        ".zip"
+      ],
+      "default_cell": "fbneo"
+    },
+    {
+      "id": "mastersystem",
+      "name": "Sega Master System",
+      "company": "sega",
+      "rom_extensions": [
+        ".sms"
+      ],
+      "default_cell": "genesis_plus_gx"
+    },
+    {
+      "id": "gamegear",
+      "name": "Sega Game Gear",
+      "company": "sega",
+      "rom_extensions": [
+        ".gg"
+      ],
+      "default_cell": "genesis_plus_gx"
+    },
+    {
+      "id": "genesis",
+      "name": "Sega Mega Drive / Genesis",
+      "company": "sega",
+      "rom_extensions": [
+        ".md",
+        ".gen",
+        ".smd"
+      ],
+      "default_cell": "genesis_plus_gx"
+    },
+    {
+      "id": "snes",
+      "name": "Super Nintendo",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".sfc",
+        ".smc"
+      ],
+      "default_cell": "bsnes"
+    },
+    {
+      "id": "nds",
+      "name": "Nintendo DS",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".nds"
+      ],
+      "default_cell": "melonds"
+    },
+    {
+      "id": "n64",
+      "name": "Nintendo 64",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".z64",
+        ".n64",
+        ".v64"
+      ],
+      "default_cell": "mupen64plus"
+    },
+    {
+      "id": "nes",
+      "name": "Nintendo Entertainment System",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".nes"
+      ],
+      "default_cell": "nestopia"
+    },
+    {
+      "id": "gb",
+      "name": "Game Boy",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".gb"
+      ],
+      "default_cell": "mgba"
+    },
+    {
+      "id": "gbc",
+      "name": "Game Boy Color",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".gbc"
+      ],
+      "default_cell": "mgba"
+    },
+    {
+      "id": "gba",
+      "name": "Game Boy Advance",
+      "company": "nintendo",
+      "rom_extensions": [
+        ".gba"
+      ],
+      "default_cell": "mgba"
+    },
+    {
+      "id": "psx",
+      "name": "Sony PlayStation",
+      "company": "sony",
+      "rom_extensions": [
+        ".cue",
+        ".chd",
+        ".m3u",
+        ".pbp"
+      ],
+      "default_cell": "pcsx_rearmed"
+    },
+    {
+      "id": "psp",
+      "name": "Sony PSP",
+      "company": "sony",
+      "rom_extensions": [
+        ".iso",
+        ".cso"
+      ],
+      "default_cell": "ppsspp"
+    },
+    {
+      "id": "dreamcast",
+      "name": "Sega Dreamcast",
+      "company": "sega",
+      "rom_extensions": [
+        ".gdi",
+        ".cdi"
+      ],
+      "default_cell": "flycast"
+    },
+    {
+      "id": "scummvm",
+      "name": "ScummVM (aventuras gr\u00e1ficas)",
+      "company": "pc",
+      "rom_extensions": [
+        ".scummvm"
+      ],
+      "default_cell": "scummvm"
+    },
+    {
+      "id": "easyrpg",
+      "name": "RPG Maker 2000/2003 (EasyRPG)",
+      "company": "pc",
+      "rom_extensions": [
+        ".easyrpg"
+      ],
+      "default_cell": "easyrpg"
+    }
+  ],
+  "cells": [
+    {
+      "id": "mgba",
+      "name": "mGBA",
+      "systems": [
+        "gb",
+        "gbc",
+        "gba"
+      ],
+      "channels": {
+        "stable": "0.10.5+hive.1"
+      },
+      "versions": [
+        {
+          "version": "0.10.5+hive.1",
+          "manifest_url": "cells/mgba/0.10.5+hive.1/manifest.json",
+          "manifest_sha256": "692981002a482a8113632901d222ee8a4de64f634072ef7cd2124335fcbdcedb"
+        }
+      ]
+    }
+  ]
+}

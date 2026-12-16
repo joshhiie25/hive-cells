@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "mgba",
+  "name": "mGBA",
+  "abi_version": 1,
+  "systems": [
+    "gb",
+    "gbc",
+    "gba"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "mGBA",
+    "repo": "https://github.com/mgba-emu/mgba",
+    "tag": "0.10.5",
+    "license": "MPL-2.0"
+  },
+  "requirements": {
+    "min_android_sdk": 26,
+    "min_ram_mb": 256,
+    "vulkan": "none"
+  },
+  "system_files": [
+    {
+      "name": "gba_bios.bin",
+      "required": false,
+      "description": "Optional GBA BIOS, provided by the user. Without it mGBA uses its built-in replacement."
+    }
+  ],
+  "options": [
+    {
+      "key": "idle_optimization",
+      "name": "Bucles de espera (GBA)",
+      "type": "choice",
+      "default": "remove",
+      "systems": [
+        "gba"
+      ],
+      "description": "C\u00f3mo trata el n\u00facleo los bucles en que un juego espera: quitarlos es m\u00e1s r\u00e1pido; detectarlos o ignorarlos es m\u00e1s exacto.",
+      "choices": [
+        {
+          "value": "remove",
+          "label": "Quitar (r\u00e1pido)"
+        },
+        {
+          "value": "detect",
+          "label": "Detectar"
+        },
+        {
+          "value": "ignore",
+          "label": "Ignorar (exacto)"
+        }
+      ]
+    }
+  ],
+  "version": "0.10.5+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_mgba.so",
+      "sha256": "15492d4144d092168decaa1e84035d7498ef8507f7a939e8a3b31b32dfcef4a7",
+      "size": 1205712
+    }
+  ]
+}
