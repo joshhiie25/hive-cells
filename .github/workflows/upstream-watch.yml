@@ -1,0 +1,27 @@
+name: upstream-watch
+
+# Weekly: opens an issue when an upstream project has a newer stable tag than the one a cell pins.
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare tags and open issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/upstream_check.py | while read -r line; do
+            title="Upstream update: ${line%%:*} ${line##* }"
+            if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+              gh issue create --title "$title" --body "$line. Update the submodule, check that the patches still apply, bump upstream.tag in cell.json and run the cells workflow."
+            fi
+          done
