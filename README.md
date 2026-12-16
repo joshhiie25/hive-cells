@@ -73,7 +73,7 @@ python tools/publish.py add --cell cells/mgba/cell.json --version 0.10.5+hive.1 
 python tools/publish.py index                # escribe out/index.json + out/index.json.sig (opcional: --stable mgba=<versión>)
 ```
 
-- La clave privada vive en `~/.hive/`, fuera de todos los repositorios. La pública va en `hive-core/.../Trust.kt` (`ROOT_KEY`); la de desarrollo debe sustituirse por la de producción antes de publicar nada.
+- Hay dos claves en `~/.hive/`, fuera de todos los repositorios: `dev-signing.pem` (pruebas locales) y `prod-signing.pem` (producción). Sus claves públicas están fijadas por tipo de build en `hive-core/app/build.gradle.kts` (`ROOT_KEY`): debug confía en la de desarrollo y release en la de producción, así que un índice firmado con una no lo acepta el build de la otra.
 - `catalog.json` define compañías y sistemas del índice; `cells/<id>/cell.json` los metadatos de cada cell.
 - La versión se fija al compilar: `-DHIVE_CELL_VERSION=0.10.5+hive.2`. Con `-DHIVE_TEST_CRASH=ON` sale una cell que se cae en el primer cuadro, solo para probar el rollback automático; nunca publicarla.
 - `out/` está en `.gitignore`. Para probar con un dispositivo: `python -m http.server 8765 --bind 127.0.0.1 --directory out` y `adb reverse tcp:8765 tcp:8765` (los builds debug de Hive buscan ahí).
@@ -91,7 +91,7 @@ python tools/publish.py index                # escribe out/index.json + out/inde
 Para activarlo:
 1. Subir `hive-abi` y `hive-cells` al mismo propietario en GitHub (el workflow clona `<propietario>/hive-abi` como hermano; si es privado hace falta un token).
 2. Crear la rama `gh-pages` vacía (`git checkout --orphan gh-pages && git rm -rf . && git commit --allow-empty -m init && git push origin gh-pages`) y activar Pages sobre ella.
-3. Guardar el PEM de la clave de firma de producción como secreto `HIVE_SIGNING_KEY`, y poner su clave pública en `Trust.ROOT_KEY` de hive-core. La clave de desarrollo de `~/.hive` no debe usarse aquí.
+3. Guardar el contenido de `~/.hive/prod-signing.pem` como secreto `HIVE_SIGNING_KEY` del repositorio (la clave pública ya está fijada en el build release de hive-core). La clave de desarrollo no debe usarse aquí; la copia de seguridad de `prod-signing.pem` es cosa tuya: sin ella no se pueden publicar más cells que los Hive ya instalados acepten.
 4. Apuntar `CELL_SERVER` del build release de hive-core a la URL de Pages.
 
 Límites: cada versión se guarda en git (unos 4,7 MB por cell y revisión), así que `gh-pages` crece rápido; cuando pese, pasar a otro almacenamiento. Solo se prueba de verdad el host Linux; la cell Android se compila pero no se ejecuta en el CI. Un push no publica nunca: publicar es siempre manual. Hive rechaza un índice con `generated_at` anterior al último que aceptó, así que nunca hay que republicar un índice viejo: vuelve a generarlo con `publish.py index`.
