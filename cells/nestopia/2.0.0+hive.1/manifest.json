@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "nestopia",
+  "name": "Nestopia",
+  "abi_version": 1,
+  "systems": [
+    "nes"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "Nestopia",
+    "repo": "https://github.com/0ldsk00l/nestopia",
+    "tag": "2.0.0",
+    "license": "GPL-2.0-or-later"
+  },
+  "requirements": {
+    "min_android_sdk": 26,
+    "min_ram_mb": 256,
+    "vulkan": "none"
+  },
+  "system_files": [],
+  "version": "2.0.0+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_nestopia.so",
+      "sha256": "8ea8ffecbba6f3e5245a9f2e5db7309164c59d89fce2b71342474183e27b8521",
+      "size": 2330536
+    }
+  ]
+}

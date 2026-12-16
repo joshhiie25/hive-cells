@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:47:03Z",
+  "generated_at": "2026-12-16T00:48:41Z",
   "companies": [
     {
       "id": "nintendo",
@@ -209,6 +209,23 @@
           "version": "0.10.5+hive.1",
           "manifest_url": "cells/mgba/0.10.5+hive.1/manifest.json",
           "manifest_sha256": "692981002a482a8113632901d222ee8a4de64f634072ef7cd2124335fcbdcedb"
+        }
+      ]
+    },
+    {
+      "id": "nestopia",
+      "name": "Nestopia",
+      "systems": [
+        "nes"
+      ],
+      "channels": {
+        "stable": "2.0.0+hive.1"
+      },
+      "versions": [
+        {
+          "version": "2.0.0+hive.1",
+          "manifest_url": "cells/nestopia/2.0.0+hive.1/manifest.json",
+          "manifest_sha256": "044e4edc89ab37fcf3f053b72369bbd6922ad079c14a5b4e8eef5d56df358922"
         }
       ]
     },
