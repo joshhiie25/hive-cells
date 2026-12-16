@@ -226,3 +226,5 @@ EasyRPG Player 0.8.1.1 (GPL-3.0-or-later) with its own libraries, all pinned as 
 ## Licencia
 
 El código de este repositorio (adaptadores, scripts y CI) es MIT (`LICENSE`). Cada cell compilada sigue la licencia de su emulador, que puede ser GPL o no comercial: ver `THIRD-PARTY.md`.
+
+- El índice firmado lleva, por cada cell, la lista `systems` de su versión estable (la sacan de su manifiesto), para que un frontend pueda elegir cell para una consola antes de instalar ninguna. Es opcional en el esquema: un índice sin ella sigue siendo válido.

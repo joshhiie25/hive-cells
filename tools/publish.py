@@ -129,8 +129,8 @@ def cmd_index(a):
         stable = pinned.get(cell_dir.name, max(names, key=order))
         if stable not in names:
             sys.exit(f"--stable {cell_dir.name}={stable}: no such version in {names}")
-        name = json.loads((cell_dir / stable / "manifest.json").read_text(encoding="utf-8"))["name"]
-        cells.append({"id": cell_dir.name, "name": name, "channels": {"stable": stable}, "versions": versions})
+        manifest = json.loads((cell_dir / stable / "manifest.json").read_text(encoding="utf-8"))
+        cells.append({"id": cell_dir.name, "name": manifest["name"], "systems": manifest["systems"], "channels": {"stable": stable}, "versions": versions})
 
     index = {
         "schema_version": 1,
