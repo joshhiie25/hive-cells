@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T01:09:03Z",
+  "generated_at": "2026-12-16T01:14:13Z",
   "companies": [
     {
       "id": "nintendo",
@@ -208,6 +208,23 @@
           "version": "2026.12.14+hive.1",
           "manifest_url": "cells/fbneo/2026.12.14+hive.1/manifest.json",
           "manifest_sha256": "c865628b07a23ef756ad95a558e6581a4fcde3a8364c545c5547d8d8b7ca6448"
+        }
+      ]
+    },
+    {
+      "id": "gba_emu",
+      "name": "GBA.emu",
+      "systems": [
+        "gba"
+      ],
+      "channels": {
+        "stable": "2026.12.14+hive.1"
+      },
+      "versions": [
+        {
+          "version": "2026.12.14+hive.1",
+          "manifest_url": "cells/gba_emu/2026.12.14+hive.1/manifest.json",
+          "manifest_sha256": "cb47fc190fc1da885124d31087d23ab179e9b8a444630dd9d13123c6d602aec8"
         }
       ]
     },
