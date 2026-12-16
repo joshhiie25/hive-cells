@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:44:13Z",
+  "generated_at": "2026-12-16T00:47:03Z",
   "companies": [
     {
       "id": "nintendo",
@@ -209,6 +209,24 @@
           "version": "0.10.5+hive.1",
           "manifest_url": "cells/mgba/0.10.5+hive.1/manifest.json",
           "manifest_sha256": "692981002a482a8113632901d222ee8a4de64f634072ef7cd2124335fcbdcedb"
+        }
+      ]
+    },
+    {
+      "id": "sameboy",
+      "name": "SameBoy",
+      "systems": [
+        "gb",
+        "gbc"
+      ],
+      "channels": {
+        "stable": "1.0.5+hive.1"
+      },
+      "versions": [
+        {
+          "version": "1.0.5+hive.1",
+          "manifest_url": "cells/sameboy/1.0.5+hive.1/manifest.json",
+          "manifest_sha256": "6dcfe9d9cd1d7f3d4dd2c2e8dee1f767b056738f9377acda740a72c4e121bfe6"
         }
       ]
     }
