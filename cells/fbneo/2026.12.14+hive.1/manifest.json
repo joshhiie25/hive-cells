@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "fbneo",
+  "name": "FinalBurn Neo",
+  "abi_version": 1,
+  "systems": [
+    "neogeo",
+    "arcade"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "FinalBurn Neo",
+    "repo": "https://github.com/finalburnneo/FBNeo",
+    "tag": "2026.12.14",
+    "commit": "7d214ca66bb0acfb8cc18ae45c7a11aed0c77102",
+    "license": "LicenseRef-FinalBurn-Neo-NonCommercial"
+  },
+  "requirements": {
+    "min_android_sdk": 28,
+    "min_ram_mb": 512,
+    "vulkan": "none"
+  },
+  "system_files": [
+    {
+      "name": "neogeo.zip",
+      "required": false,
+      "description": "Neo Geo BIOS set. Found in the game's folder, in Hive's system folder, or in a sibling folder named mame, fbneo, arcade or neogeo. Neo Geo games do not start without it."
+    }
+  ],
+  "version": "2026.12.14+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_fbneo.so",
+      "sha256": "85e0754c3efe4f42fa38a77c3ca0b3e28ac9fb409e2b3422cd7eafb0e1985cd1",
+      "size": 46446768
+    }
+  ]
+}

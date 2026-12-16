@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T01:03:34Z",
+  "generated_at": "2026-12-16T01:09:03Z",
   "companies": [
     {
       "id": "nintendo",
@@ -193,6 +193,24 @@
     }
   ],
   "cells": [
+    {
+      "id": "fbneo",
+      "name": "FinalBurn Neo",
+      "systems": [
+        "neogeo",
+        "arcade"
+      ],
+      "channels": {
+        "stable": "2026.12.14+hive.1"
+      },
+      "versions": [
+        {
+          "version": "2026.12.14+hive.1",
+          "manifest_url": "cells/fbneo/2026.12.14+hive.1/manifest.json",
+          "manifest_sha256": "c865628b07a23ef756ad95a558e6581a4fcde3a8364c545c5547d8d8b7ca6448"
+        }
+      ]
+    },
     {
       "id": "genesis_plus_gx",
       "name": "Genesis Plus GX",
