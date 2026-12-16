@@ -5,21 +5,7 @@ sigue la licencia del emulador**, no la MIT. Al distribuir una cell hay que cump
 
 | Cell | Licencia del emulador | Upstream |
 |---|---|---|
-| bsnes | `GPL-3.0-only` |  |
-| easyrpg | `GPL-3.0-or-later` |  |
-| fbneo | `LicenseRef-FinalBurn-Neo-NonCommercial` |  |
-| flycast | `GPL-2.0-only` |  |
-| gba_emu | `GPL-3.0-or-later` |  |
-| genesis_plus_gx | `LicenseRef-Genesis-Plus-GX-NonCommercial` |  |
-| melonds | `GPL-3.0-or-later` |  |
-| mesen | `GPL-3.0-only` |  |
-| mgba | `MPL-2.0` |  |
-| mupen64plus | `GPL-2.0-or-later` |  |
-| nestopia | `GPL-2.0-or-later` |  |
-| pcsx_rearmed | `GPL-2.0-or-later` |  |
-| ppsspp | `GPL-2.0-or-later` |  |
-| sameboy | `MIT` |  |
-| scummvm | `GPL-3.0-or-later` |  |
+| mgba_libretro | `MPL-2.0` | mGBA 0.10.5 (https://github.com/mgba-emu/mgba) |
 
-- Las dos `LicenseRef-...-NonCommercial` (FBNeo y Genesis Plus GX) prohíben el uso comercial: esas cells solo pueden distribuirse gratis y sin monetizar.
-- Las GPL obligan a ofrecer el código fuente de lo que se distribuye: los submódulos de este repositorio fijan el commit exacto de cada emulador.
+- Las MPL-2.0 obligan a ofrecer el código fuente de los archivos de mGBA que se distribuyen: el submódulo de este repositorio fija el commit exacto.
+- Las licencias de las cells anteriores (incluidas las dos no comerciales, FBNeo y Genesis Plus GX) están en `THIRD-PARTY.md` de la rama `main`.

@@ -9,13 +9,13 @@ on:
     inputs:
       cell:
         description: Cell id (cells/<id>/cell.json)
-        default: mgba
+        default: mgba_libretro
 
 permissions:
   contents: write # only the manual publish pushes, to gh-pages
 
 env:
-  CELL: ${{ inputs.cell || 'mgba' }}
+  CELL: ${{ inputs.cell || 'mgba_libretro' }}
 
 jobs:
   cell:
@@ -38,22 +38,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r hive-cells/tools/requirements.txt
-      # Cells that need generated headers (fbneo: perl scripts and three small host programs) ship cells/<id>/tools/gen_headers.py;
-      # the output goes to a temp folder, never into the repo, and reaches CMake as -DFBNEO_GEN.
-      - name: Generated headers (cells that have tools/gen_headers.py)
-        working-directory: hive-cells
-        run: |
-          if [ -f cells/$CELL/tools/gen_headers.py ]; then
-            python cells/$CELL/tools/gen_headers.py --out "$RUNNER_TEMP/gen"
-            echo "GEN_DEFINE=--define FBNEO_GEN=$RUNNER_TEMP/gen" >> "$GITHUB_ENV"
-            echo "GEN_CMAKE=-DFBNEO_GEN=$RUNNER_TEMP/gen" >> "$GITHUB_ENV"
-          fi
-      # shortcut: these cells are Android/ARM or GLES only (dynarec, GL headers), so their host build and smoke test do not apply; they are tested on a device.
       - name: Host build and smoke test
-        if: ${{ !contains(fromJSON('["fbneo","pcsx_rearmed","mupen64plus","flycast","ppsspp"]'), env.CELL) }}
         working-directory: hive-cells
         run: |
-          cmake -S cells/$CELL -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release $GEN_CMAKE
+          cmake -S cells/$CELL -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/host
           ctest --test-dir build/host --output-on-failure
 
@@ -75,7 +63,7 @@ jobs:
           echo "version: $V"
       - name: Android build
         working-directory: hive-cells
-        run: python tools/build_android.py --cell cells/$CELL/cell.json --version "$VERSION" --build build/android $GEN_DEFINE
+        run: python tools/build_android.py --cell cells/$CELL/cell.json --version "$VERSION" --build build/android
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.CELL }}-${{ env.VERSION }}
