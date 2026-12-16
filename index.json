@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:51:46Z",
+  "generated_at": "2026-12-16T00:52:57Z",
   "companies": [
     {
       "id": "nintendo",
@@ -193,6 +193,25 @@
     }
   ],
   "cells": [
+    {
+      "id": "genesis_plus_gx",
+      "name": "Genesis Plus GX",
+      "systems": [
+        "genesis",
+        "mastersystem",
+        "gamegear"
+      ],
+      "channels": {
+        "stable": "2026.11.11+hive.1"
+      },
+      "versions": [
+        {
+          "version": "2026.11.11+hive.1",
+          "manifest_url": "cells/genesis_plus_gx/2026.11.11+hive.1/manifest.json",
+          "manifest_sha256": "2f3576a5cefd89acf1d2b609d4e1b74f0511e4230bdd7b3104b70dc2b6fdf989"
+        }
+      ]
+    },
     {
       "id": "mesen",
       "name": "Mesen",

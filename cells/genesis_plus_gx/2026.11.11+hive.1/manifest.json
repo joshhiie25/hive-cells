@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "genesis_plus_gx",
+  "name": "Genesis Plus GX",
+  "abi_version": 1,
+  "systems": [
+    "genesis",
+    "mastersystem",
+    "gamegear"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "Genesis Plus GX",
+    "repo": "https://github.com/ekeeke/Genesis-Plus-GX",
+    "tag": "2026.11.11",
+    "commit": "2499cd3e3d1d8b7d0130d8b2825adb4cc608b2c0",
+    "license": "LicenseRef-Genesis-Plus-GX-NonCommercial"
+  },
+  "requirements": {
+    "min_android_sdk": 26,
+    "min_ram_mb": 256,
+    "vulkan": "none"
+  },
+  "system_files": [],
+  "version": "2026.11.11+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_genesis_plus_gx.so",
+      "sha256": "9ebffdc1468c260bbdd65b3bd238c88b46ae639d942f27ee20bcb4511a185b68",
+      "size": 5976552
+    }
+  ]
+}
