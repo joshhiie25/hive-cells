@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "pcsx_rearmed",
+  "name": "PCSX-ReARMed",
+  "abi_version": 1,
+  "systems": [
+    "psx"
+  ],
+  "video_mode": "software",
+  "upstream": {
+    "name": "PCSX-ReARMed",
+    "repo": "https://github.com/notaz/pcsx_rearmed",
+    "tag": "26.0.0",
+    "commit": "56fef013c5f06ee231ebefafb5897abd047a54ee",
+    "license": "GPL-2.0-or-later"
+  },
+  "requirements": {
+    "min_android_sdk": 26,
+    "min_ram_mb": 512,
+    "vulkan": "none"
+  },
+  "system_files": [
+    {
+      "name": "scph5501.bin",
+      "required": false,
+      "description": "Optional PlayStation BIOS (any 512 KiB BIOS image in the system folder is found by content). Without one the cell uses the core's built-in replacement, which runs most games with some problems."
+    }
+  ],
+  "options": [
+    {
+      "key": "hires",
+      "name": "Resoluci\u00f3n mejorada",
+      "type": "bool",
+      "default": "0",
+      "description": "Dibuja las pantallas 3D al doble de resoluci\u00f3n. Se ve m\u00e1s n\u00edtido; cuesta m\u00e1s y algunos juegos muestran fallos en los bordes de los pol\u00edgonos."
+    },
+    {
+      "key": "hires_no_main",
+      "name": "Mejorada solo en 3D",
+      "type": "bool",
+      "default": "0",
+      "description": "Con la resoluci\u00f3n mejorada activa, deja los men\u00fas y las im\u00e1genes 2D a la resoluci\u00f3n original en una capa aparte."
+    },
+    {
+      "key": "tex_adjust",
+      "name": "Ajuste de texturas",
+      "type": "bool",
+      "default": "0",
+      "description": "Corrige texturas desalineadas cuando la resoluci\u00f3n mejorada est\u00e1 activa. Puede arreglar costuras y romper otros juegos."
+    },
+    {
+      "key": "interlace",
+      "name": "Entrelazado",
+      "type": "choice",
+      "default": "2",
+      "description": "Qu\u00e9 hace con los juegos que usan v\u00eddeo entrelazado (los que tienen un parpadeo fino en pantalla).",
+      "choices": [
+        {
+          "value": "2",
+          "label": "Autom\u00e1tico"
+        },
+        {
+          "value": "1",
+          "label": "Siempre"
+        },
+        {
+          "value": "0",
+          "label": "Nunca"
+        }
+      ]
+    },
+    {
+      "key": "interpolation",
+      "name": "Interpolaci\u00f3n del sonido",
+      "type": "choice",
+      "default": "1",
+      "description": "Suaviza las muestras del sintetizador. M\u00e1s calidad cuesta algo de CPU.",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Ninguna"
+        },
+        {
+          "value": "1",
+          "label": "Simple"
+        },
+        {
+          "value": "2",
+          "label": "Gaussiana"
+        },
+        {
+          "value": "3",
+          "label": "C\u00fabica"
+        }
+      ]
+    },
+    {
+      "key": "reverb",
+      "name": "Reverberaci\u00f3n",
+      "type": "bool",
+      "default": "1",
+      "description": "Efecto de eco de muchos juegos. Apagarlo ahorra CPU en dispositivos lentos."
+    }
+  ],
+  "version": "26.0.0+hive.1",
+  "artifacts": [
+    {
+      "platform": "android-arm64-v8a",
+      "file": "libhive_pcsx_rearmed.so",
+      "sha256": "4e00ff5517ca42807195a2883ec751ef8c0eb2f05d73beabbc3ba6b5c0fb262a",
+      "size": 1226976
+    }
+  ]
+}

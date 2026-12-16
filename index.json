@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:52:57Z",
+  "generated_at": "2026-12-16T01:03:34Z",
   "companies": [
     {
       "id": "nintendo",
@@ -262,6 +262,23 @@
           "version": "2.0.0+hive.1",
           "manifest_url": "cells/nestopia/2.0.0+hive.1/manifest.json",
           "manifest_sha256": "044e4edc89ab37fcf3f053b72369bbd6922ad079c14a5b4e8eef5d56df358922"
+        }
+      ]
+    },
+    {
+      "id": "pcsx_rearmed",
+      "name": "PCSX-ReARMed",
+      "systems": [
+        "psx"
+      ],
+      "channels": {
+        "stable": "26.0.0+hive.1"
+      },
+      "versions": [
+        {
+          "version": "26.0.0+hive.1",
+          "manifest_url": "cells/pcsx_rearmed/26.0.0+hive.1/manifest.json",
+          "manifest_sha256": "918f6206a6f9dfed56a754192a48299f733a112043c32f359f4366a3a09296bc"
         }
       ]
     },
