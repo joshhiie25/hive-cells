@@ -22,7 +22,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMAS = ROOT.parent / "hive-abi" / "manifest"
+SCHEMAS = ROOT.parent / "hive-core" / "abi" / "manifest"
 DEFAULT_KEY = Path.home() / ".hive" / "dev-signing.pem"
 
 

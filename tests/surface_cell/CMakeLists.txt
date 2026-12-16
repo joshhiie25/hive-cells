@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(hive_surface_cell C)
-set(HIVE_ABI_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/../../../hive-abi/include" CACHE PATH "hive-abi include dir")
+set(HIVE_ABI_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/../../../hive-core/abi/include" CACHE PATH "hive-core/abi include dir")
 add_library(hive_surface MODULE surface_cell.c)
 target_include_directories(hive_surface PRIVATE ${HIVE_ABI_INCLUDE})
 target_link_libraries(hive_surface PRIVATE EGL GLESv2 android log)

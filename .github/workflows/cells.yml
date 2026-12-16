@@ -21,7 +21,7 @@ jobs:
   cell:
     runs-on: ubuntu-latest
     steps:
-      # hive-cells and hive-abi must be siblings: the CMake and publish.py paths assume it.
+      # hive-cells and hive-core must be siblings: publish.py reads the schemas from hive-core/abi.
       - uses: actions/checkout@v4
         with:
           path: hive-cells
@@ -32,8 +32,9 @@ jobs:
         run: git submodule update --init --recursive -- cells/$CELL
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/hive-abi
-          path: hive-abi
+          repository: ${{ github.repository_owner }}/hive-core
+          path: hive-core
+          sparse-checkout: abi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
